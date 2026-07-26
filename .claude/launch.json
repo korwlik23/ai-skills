@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "laravel-starter",
+      "runtimeExecutable": "php",
+      "runtimeArgs": ["C:/xampp/htdocs/laravel-starter/artisan", "serve", "--port=8090"],
+      "port": 8090
+    },
+    {
+      "name": "laravel-starter-saas",
+      "runtimeExecutable": "php",
+      "runtimeArgs": ["C:/xampp/htdocs/laravel-starter-saas/artisan", "serve", "--port=8091"],
+      "port": 8091
+    },
+    {
+      "name": "accounting-saas",
+      "runtimeExecutable": "php",
+      "runtimeArgs": ["C:/xampp/htdocs/accounting-saas/artisan", "serve", "--port=8092"],
+      "port": 8092
+    },
+    {
+      "name": "next-js-starter",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:/xampp/htdocs/next-js-starter", "run", "dev", "--", "--port", "3100"],
+      "port": 3100
+    }
+  ]
+}
