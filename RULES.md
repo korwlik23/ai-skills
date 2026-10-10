@@ -105,23 +105,38 @@ and views the same way — structure that is not enumerated will collapse into o
 
 Structural rules (apply during generation, not just review):
 
-1. **One file = one responsibility.** One controller per resource (max ~7 public
-   actions); one service per domain concern; one view per screen.
+1. **One file = one responsibility.** One controller per resource; one service per
+   domain concern; one view per screen. The count of public methods is not the test —
+   eleven actions on one resource is one controller, while five actions across five
+   resources is five.
 2. **Split by bounded context, not by product.** A product is not a module. Never put
    an entire system under a single namespace/module (e.g. `ProductNameModule`) — split
    into domain modules (Billing, Media, Publishing, Analytics, …).
-3. **File-size ceiling.** A file approaching **500 lines or ~15 public methods** is a
-   split-first blocker: stop adding to it and split it BEFORE any new feature lands in
-   it. Never create a new file already over the ceiling.
+3. **Split by what the file serves, not by how long it is.** There is no line limit.
+   Length is a hint to look, never a verdict: a long file doing one job is fine, and a
+   short file that every unrelated feature must route through is already a god module.
+   The test is whether unrelated things share the file:
+   - Describe the file in one sentence. Needing the word **and** for two unrelated
+     jobs means split along that "and".
+   - Group its public methods by what each one depends on. If they fall into groups
+     with **no shared services or models** — goals here, bank reconciliation there,
+     connectors elsewhere — those groups are separate files. Steps of one flow that
+     share the same models (register / login / verify / logout) are one file, however
+     many there are.
+   - A file whose job is chosen by a parameter — one view rendering every screen, one
+     service switching on which module it was handed — is a god module at any size.
+
+   Split when the test says so, not when a counter says so.
 4. **No cosmetic decomposition.** Stub files that delegate to a central hub/base class,
    or a hub that imports every controller/model/service, is still a god module. Logic
    must live in the split files.
 5. **Fix means fix.** When asked to fix existing code, do not create a parallel module,
    page, or service that wraps or routes around it. If the target file is too large to
    edit safely, STOP and say so — propose a split plan; do not build elsewhere.
-6. **Structural verification.** After each milestone, measure the result (file count,
-   largest file line count, public methods per class) against the approved layout and
-   report deviations. A skeleton that only *names* every feature is not a milestone.
+6. **Structural verification.** After each milestone, check the result against the
+   approved layout: does each file still serve one thing, and did any file quietly
+   become the place unrelated features meet? Report deviations. A skeleton that only
+   *names* every feature is not a milestone.
 
 ### HARD GATE — Verification Before Completion
 

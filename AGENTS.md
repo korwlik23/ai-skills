@@ -12,10 +12,16 @@ reference material into per-skill `references/` files. The new skills and the
 mantra / simpler-alternative / bucketing patterns are adapted from the 9arm-skills
 pack. v1.2's domain knowledge and Workflow Discipline Layer carry over unchanged.
 
-Pack layout: `RULES.md` and `AGENTS.md` are at the pack root (`v1.3/`); skills live
-at `skills/<bucket>/<name>/SKILL.md`. Each `SKILL.md` reaches the contract via
-`../../../RULES.md` (three levels up). Long framework-specific material lives in
-`skills/<bucket>/<name>/references/*.md`, loaded on demand and referencing
+Pack layout: `RULES.md` and `AGENTS.md` are at the pack root (`v1.3/`); the 27 skills
+described here live at `skills/<bucket>/<name>/SKILL.md`.
+
+`skills/` also holds **53 further skills at the top level**, outside the buckets —
+marketing (ads, seo, copywriting, pricing, launch, …) and n8n workflow authoring. They
+are not part of the five buckets below and are not covered by this contract. When the
+task is code, only the bucketed skills apply.
+
+Each bucketed `SKILL.md` reaches the contract via `../../../RULES.md` (three levels
+up). Long framework-specific material lives in `skills/<bucket>/<name>/references/*.md`, loaded on demand and referencing
 `../../../../RULES.md` (four levels up).
 
 Buckets:
@@ -70,8 +76,9 @@ Review path: pair `scrutinize` (outsider stance, simpler-alternative pass) with
 The three HARD GATES from `RULES.md` always apply:
 - **Design before code** — no implementation until a design is approved.
 - **Structure before code** — state the file/module layout before implementing; one file =
-  one responsibility; ~500-line ceiling per file; never put an entire product in one
-  namespace/controller/page, and never bolt a feature onto an oversized file — split first.
+  one responsibility; split when a file's public methods fall into groups sharing no
+  services or models, not by line count; never put an entire product in one
+  namespace/controller/page, and never bolt an unrelated feature onto an existing file.
 - **Verification before completion** — no "done" without observed evidence.
 
 Production-grade skill changes should keep `SKILL.md` concise, move large
