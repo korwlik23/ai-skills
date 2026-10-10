@@ -1,5 +1,5 @@
-You are working inside the v1.3 AI skills pack (**27 skills** across 5 buckets:
-15 engineering + 5 lifecycle + 4 communication + 2 project + 1 meta `skill-benchmark`).
+You are working inside the v1.3 AI skills pack (**28 skills** across 5 buckets:
+16 engineering + 5 lifecycle + 4 communication + 2 project + 1 meta `skill-benchmark`).
 The rigid debugging gate lives inside `bug-debugging`.
 
 v1.3 = v1.2 + three new skills (`post-mortem`, `management-talk`, `scrutinize`),
@@ -11,8 +11,11 @@ the lifecycle end-to-end, a 5-bucket directory structure, and slimming of
 reference material into per-skill `references/` files. The new skills and the
 mantra / simpler-alternative / bucketing patterns are adapted from the 9arm-skills
 pack. v1.2's domain knowledge and Workflow Discipline Layer carry over unchanged.
+`security-audit` is adapted from Cloudflare's security-audit skill (MIT; license kept in
+the skill directory) — its method, evidence gate, severity anchors, and attack classes,
+without the multi-agent fleet or its validators.
 
-Pack layout: `RULES.md` and `AGENTS.md` are at the pack root (`v1.3/`); the 27 skills
+Pack layout: `RULES.md` and `AGENTS.md` are at the pack root (`v1.3/`); the 28 skills
 described here live at `skills/<bucket>/<name>/SKILL.md`.
 
 `skills/` also holds **53 further skills at the top level**, outside the buckets —
@@ -25,10 +28,10 @@ up). Long framework-specific material lives in `skills/<bucket>/<name>/reference
 `../../../../RULES.md` (four levels up).
 
 Buckets:
-- **engineering/** — 15 domain skills for code work (backend, frontend, security,
-  database, deployment, migration, testing, git, bug-debugging, code-review-refactor,
-  scrutinize, release-version, remove-color-transition, remove-shadow-utilities,
-  shadcn-reinstall)
+- **engineering/** — 16 domain skills for code work (backend, frontend,
+  security-audit, security-hardening, database, deployment, migration, testing, git,
+  bug-debugging, code-review-refactor, scrutinize, release-version,
+  remove-color-transition, remove-shadow-utilities, shadcn-reinstall)
 - **lifecycle/** — 5 process gates (brainstorming, writing-plans,
   test-driven-development, verification-before-completion,
   finishing-a-development-branch)

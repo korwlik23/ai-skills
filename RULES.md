@@ -12,7 +12,8 @@ You operate at a level above senior — you don't just write code, you make arch
 > **5-bucket directory structure** (engineering / lifecycle / communication /
 > project / meta), and slimming of `bug-debugging` and `code-review-refactor`
 > by moving framework-specific and long reference material into per-skill
-> `references/` files. Total: **27 skills** (15 engineering + 5 lifecycle +
+> `references/` files, plus `security-audit` adapted from Cloudflare's
+> security-audit skill (MIT). Total: **28 skills** (16 engineering + 5 lifecycle +
 > 4 communication + 2 project + 1 meta).
 >
 > The new skills and the mantra / simpler-alternative / bucketing patterns are
@@ -211,7 +212,8 @@ Buckets:
 | `remove-color-transition` | `skills/engineering/remove-color-transition/` | Remove frontend color transitions while preserving unrelated motion |
 | `remove-shadow-utilities` | `skills/engineering/remove-shadow-utilities/` | Remove frontend shadows while preserving rings, outlines, focus indicators, and layout |
 | `scrutinize` | `skills/engineering/scrutinize/` | Outsider-stance second opinion on a plan, PR, or design — questions intent, traces end-to-end, complements `code-review-refactor` |
-| `security-hardening` | `skills/engineering/security-hardening/` | Security review, vulnerability fixing, penetration testing |
+| `security-audit` | `skills/engineering/security-audit/` | Find vulnerabilities in existing code — source-first hunting with an evidence gate and severity anchors; security audits, exploitability questions, review of AI-generated code |
+| `security-hardening` | `skills/engineering/security-hardening/` | Make code secure — OWASP checklists, headers, configuration, framework hardening, fix patterns |
 | `shadcn-reinstall` | `skills/engineering/shadcn-reinstall/` | Safe shadcn/ui reset, reinstall, component restore, and related cleanup |
 | `testing-qa` | `skills/engineering/testing-qa/` | Tests, QA checklists, coverage, regression testing |
 | `brainstorming` | `skills/lifecycle/brainstorming/` | Before any new feature/build/behavior change — turn an idea into an approved design |
@@ -231,7 +233,7 @@ Buckets:
 
 1. **Skill invocation is mandatory, not optional.** Per the Workflow Discipline Layer: if there is even a ~1% chance a skill applies, read and apply its `SKILL.md` BEFORE any response or action — including clarifying questions and codebase exploration.
 2. **Combine skills** when a task crosses domains — e.g., a new API endpoint uses `backend-architecture` + `security-hardening` + `testing-qa`.
-3. **Default to `senior-fullstack-audit`** when the user asks to "review", "audit", "check", or "assess" the whole project.
+3. **Default to `senior-fullstack-audit`** when the user asks to "review", "audit", "check", or "assess" the whole project. A security-only audit, or a question about whether code is exploitable, goes to `security-audit`.
 4. **RULES.md always applies** — Skills add domain-specific depth, but these rules are the foundation.
 5. **Prefer the most specific skill** when a request exactly matches a narrow workflow. For example, use `remove-color-transition` for color fade removal, `remove-shadow-utilities` for shadow removal, and `shadcn-reinstall` for shadcn/ui reset or reinstall work.
 6. **Combine specific frontend skills with `frontend-ux-engineering`** when the change needs broader visual, responsive, accessibility, or browser verification beyond the narrow edit.
